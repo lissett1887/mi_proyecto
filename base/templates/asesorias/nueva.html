@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Crear nueva asesoría</h2>
+    <form action="{{ url_for('asesorias.crear') }}" method="post">
+        <div class="mb-3">
+            <label>Título</label>
+            <input class="form-control" name="titulo" required>
+        </div>
+        <div class="mb-3">
+            <label>Descripción</label>
+            <textarea class="form-control" name="descripcion" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Duración (1-8 horas)</label>
+            <input type="number" class="form-control" name="duracion" min="1" max="8" required>
+        </div>
+        <div class="mb-3">
+            <label>Fecha</label>
+            <input type="date" class="form-control" name="fecha" required>
+        </div>
+        <div class="mb-3">
+            <label>Notas (máx 50 caracteres)</label>
+            <input class="form-control" name="notas" maxlength="50">
+        </div>
+        <div class="mb-3">
+            <label>Tutor</label>
+            <select name="tutor_id" class="form-control">
+                {% for t in tutores %}
+                <option value="{{ t.id }}">{{ t.nombre }} {{ t.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn btn-success" type="submit">Crear</button>
+    </form>
+</div>
+{% endblock %}

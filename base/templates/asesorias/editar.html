@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Editar asesoría</h2>
+    <form action="{{ url_for('asesorias.actualizar', id=asesoria.id) }}" method="post">
+        <div class="mb-3">
+            <label>Título</label>
+            <input class="form-control" name="titulo" value="{{ asesoria.titulo }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Descripción</label>
+            <textarea class="form-control" name="descripcion" required>{{ asesoria.descripcion }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label>Duración (1-8 horas)</label>
+            <input type="number" class="form-control" name="duracion" min="1" max="8" value="{{ asesoria.duracion }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Fecha</label>
+            <input type="date" class="form-control" name="fecha" value="{{ asesoria.fecha }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Notas (máx 50 caracteres)</label>
+            <input class="form-control" name="notas" maxlength="50" value="{{ asesoria.notas }}">
+        </div>
+        <div class="mb-3">
+            <label>Tutor</label>
+            <select name="tutor_id" class="form-control">
+                {% for t in tutores %}
+                <option value="{{ t.id }}" {% if t.id == asesoria.tutor_id %}selected{% endif %}>{{ t.nombre }} {{ t.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Actualizar</button>
+    </form>
+</div>
+{% endblock %}

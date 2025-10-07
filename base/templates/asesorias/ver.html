@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ asesoria.titulo }}</h2>
+    <p>{{ asesoria.descripcion }}</p>
+    <p>Fecha: {{ asesoria.fecha }} | Duración: {{ asesoria.duracion }}h</p>
+    <p>Notas: {{ asesoria.notas }}</p>
+    <p>Tutor: {% for t in tutores %}{% if t.id == asesoria.tutor_id %}{{ t.nombre }} {{ t.apellido }}{% endif %}{% endfor %}</p>
+
+    <form action="{{ url_for('asesorias.cambiar_tutor', id=asesoria.id) }}" method="post">
+        <div class="mb-3">
+            <label>Seleccionar Tutor</label>
+            <select name="tutor_id" class="form-control">
+                {% for t in tutores %}
+                <option value="{{ t.id }}">{{ t.nombre }} {{ t.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn btn-secondary" type="submit">Cambiar Tutor</button>
+    </form>
+
+    <a href="{{ url_for('asesorias.index') }}" class="btn btn-link mt-3">Volver</a>
+</div>
+{% endblock %}
